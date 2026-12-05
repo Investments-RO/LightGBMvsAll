@@ -1,6 +1,21 @@
 # LightGBM d1 vs. the methods evaluated on H1
 
-The snapshot of completed comparisons as of December 5, 2026, at 02:23:14 UTC contains 1,207 evaluations from the main H1 search. These cover 187 named methods across 568 evaluations and 639 generated ensemble configurations. Ten evaluations had positive normalized gains on both metrics. Every evaluation matched or exceeded the baseline error on at least one of the two absolute macro metrics. Every evaluation exceeded the 5% error allowance on at least one of the 22 targets.
+The main H1 search recorded **1,404 attempts** through December 5, 2026 at 02:35:33 UTC. Of these, **1,208** produced a direct comparison with LightGBM d1, covering 188 named methods (569 runs) and 639 generated ensemble configurations. Ten measured runs had positive normalized gains on both metrics. Every measured run matched or exceeded the baseline error on at least one absolute macro metric and exceeded the 5% error allowance on at least one target.
+
+## Full attempt log
+
+[Open the full attempt log](h1-evaluations.csv) · [Download the CSV](h1-evaluations.csv?raw=1)
+
+There is one row per attempt, with its original run ID, method name, and status. The source run IDs contain gaps. Measured rows include Brier and MAE scores for the candidate and LightGBM d1, plus normalized gains and the number of targets within 5% of the baseline. Duplicate rows identify the measured run with matching predictions. Score fields are blank for entries without a separately recorded CAL-composition score.
+
+| Status | Attempts | What the entry records |
+| --- | ---: | --- |
+| Measured | 1,208 | Brier and MAE comparison with LightGBM d1 on CAL-composition |
+| Screened out on FIT | 97 | FIT screening ended the attempt before CAL-composition scoring |
+| Duplicate predictions | 83 | Predictions matched a measured run |
+| Failed | 11 | A benchmark error ended the attempt |
+| Diagnostic only | 3 | A diagnostic with no paired CAL-composition score |
+| Interrupted | 2 | The attempt ended before scoring |
 
 ## Protocol and baseline
 
@@ -180,6 +195,7 @@ For each method, the table shows the run that maximizes the smaller of its norma
 | Fast Interpretable Greedy Tree Sums | 1343 | 1 | 0.06366951 | 0.24844528 | -93.61% | -62.65% | 0/22 |
 | Gandalf | 1342 | 1 | 0.07080603 | 0.24328756 | -128.23% | -106.28% | 0/22 |
 | Gaussian Mixture Regression | 1398 | 1 | 0.12498214 | 0.31320354 | -281.77% | -105.39% | 0/22 |
+| Gaussian RBFNN | 1402 | 1 | 0.09334246 | 0.30181876 | -195.62% | -160.09% | 0/22 |
 | Gaussian Process Boosting | 1327 | 1 | 0.07752311 | 0.24401845 | -141.45% | -76.01% | 0/22 |
 | Gmdh Polynomial Network | 1328 | 1 | 0.08429125 | 0.25841815 | -162.49% | -77.96% | 0/22 |
 | Grande | 1341 | 1 | 0.06958685 | 0.22149539 | -123.78% | -67.35% | 0/22 |
@@ -252,7 +268,7 @@ For each method, the table shows the run that maximizes the smaller of its norma
 | XGBoost - Curvature-Matched Metric Loss | 1374 | 1 | 0.03330170 | 0.17304705 | -7.39% | -26.81% | 4/22 |
 | XGBoost - Empirical Rank LAD | 1382 | 1 | 0.03065399 | 0.13438489 | -0.74% | -3.85% | 14/22 |
 | XGBoost - Family-Shrunk Brier Calibration | 1377 | 1 | 0.03065399 | 0.13341315 | -0.74% | -0.26% | 14/22 |
-| XGBoost - mvGP Materialized Rank | 1394 | 1 | 0.03053097 | 0.13177692 | +0.38% | +5.12% | 19/22 |
+| XGBoost - GP Materialized Rank | 1394 | 1 | 0.03053097 | 0.13177692 | +0.38% | +5.12% | 19/22 |
 | XGBoost - Native Annual Residual Provider | 1388 | 1 | 0.03063187 | 0.13177692 | +0.11% | +5.12% | 19/22 |
 | XGBoost - Native Days CDF | 1380 | 1 | 0.03065399 | 0.13318035 | -0.74% | -0.12% | 14/22 |
 | XGBoost - Packed Native Days CDF | 1381 | 1 | 0.03065399 | 0.13318035 | -0.74% | -0.12% | 14/22 |
@@ -262,7 +278,7 @@ For each method, the table shows the run that maximizes the smaller of its norma
 | XGBoost - Parent Affine Residual LAD | 1387 | 1 | 0.03063187 | 0.13177692 | +0.11% | +5.12% | 19/22 |
 | XGBoost - Reloaded Native Artifact | 1392 | 1 | 0.03053097 | 0.13177692 | +0.38% | +5.12% | 19/22 |
 | XGBoost - Two-Slope Brier Calibration | 1390 | 1 | 0.03062410 | 0.13177692 | +0.12% | +5.12% | 19/22 |
-| XGBoost - Windows mvGP Provider | 1393 | 1 | 0.03053097 | 0.13177692 | +0.38% | +5.12% | 19/22 |
+| XGBoost - Windows GP Provider | 1393 | 1 | 0.03053097 | 0.13177692 | +0.38% | +5.12% | 19/22 |
 
 ## Generated ensembles
 

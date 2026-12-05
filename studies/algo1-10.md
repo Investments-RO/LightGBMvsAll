@@ -1,6 +1,6 @@
 # LightGBM vs. Algo1–Algo10
 
-The experiments measure two kinds of predictions from the mvGP engine. The Brier score measures errors in predicted pass probabilities. Mean absolute error (MAE) measures the error in the predicted margin to the threshold, in the unit used by the experiment. Lower values are better for both metrics. Results spanning all 22 outputs cover 11 rules per metric across four families: profit, trades, trading days, and drawdown.
+The experiments measure two kinds of predictions from the GP engine. The Brier score measures errors in predicted pass probabilities. Mean absolute error (MAE) measures the error in the predicted margin to the threshold, in the unit used by the experiment. Lower values are better for both metrics. Results spanning all 22 outputs cover 11 rules per metric across four families: profit, trades, trading days, and drawdown.
 
 ## Chronological development on TUNE (split 2)
 
@@ -41,7 +41,7 @@ On the drawdown outputs, Algo4 `c31cabf` scored 0.032576740440 on P48 Brier and 
 
 Algo8 `03f2134` compared monotone beta calibration with isotonic PAV on predictions from the same LightGBM boosters. Beta calibration reduced Brier error by 0.1836% on average across outputs, with equal weights across families. This run measures the quality of probability estimates using Brier. The report has SHA-256 `022319c2fd1d95337b76be75956ae132333dfafc2ebba8b1089c5d61ea3a33fc`.
 
-Algo2 `99fa08b` computes relative gain from the ratio of absolute macro errors. Robust leaves with an intercept and zero slopes recorded −40.9937% Brier and +2.3274% MAE. Sparse affine leaves on two coordinates recorded −41.0939% Brier and +2.4567% MAE. The archived W96 comparison covers consecutive blocks and per-request timing. [W96 comparison](archive-mvmf.md#w96-across-four-blocks)
+Algo2 `99fa08b` computes relative gain from the ratio of absolute macro errors. Robust leaves with an intercept and zero slopes recorded −40.9937% Brier and +2.3274% MAE. Sparse affine leaves on two coordinates recorded −41.0939% Brier and +2.4567% MAE. The archived W96 comparison covers consecutive blocks and per-request timing. [W96 comparison](archive-mf.md#w96-across-four-blocks)
 
 ## Diagnostics within TRAIN0
 

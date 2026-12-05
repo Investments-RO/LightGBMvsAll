@@ -1,4 +1,4 @@
-# Archived mvMFPrediction comparisons
+# Archived MFPrediction comparisons
 
 ## W96 across four blocks
 
@@ -34,12 +34,12 @@ The study ran four configurations per method on the same features in a developme
 | --- | ---: |
 | Official LightGBM | 11 |
 | Official XGBoost | 5 |
-| mvXGBoost | 4 |
-| mvLightGBM | 2 |
+| XGBoost | 4 |
+| LightGBM | 2 |
 
-The same round compared the **mvMFPrediction neural backbone** directly with **mvLightGBM, configuration 0**, on end-to-end latency. The measurement covered feature construction, prediction, and candidate ranking. Each batch size used 200 paired measurements on the same candidates and targets, with AB/BA ordering after warmup.
+The same round compared the **MFPrediction neural backbone** directly with **LightGBM, configuration 0**, on end-to-end latency. The measurement covered feature construction, prediction, and candidate ranking. Each batch size used 200 paired measurements on the same candidates and targets, with AB/BA ordering after warmup.
 
-| Candidates per batch | mvMFPrediction mean (µs) | mvLightGBM mean (µs) | mvMFPrediction p95 (µs) | mvLightGBM p95 (µs) |
+| Candidates per batch | MFPrediction mean (µs) | LightGBM mean (µs) | MFPrediction p95 (µs) | LightGBM p95 (µs) |
 | --- | ---: | ---: | ---: | ---: |
 | 4 | 6.55 | 8.22 | 7.11 | 9.47 |
 | 16 | 32.84 | 40.84 | 38.64 | 49.08 |
@@ -52,4 +52,4 @@ In a later drawdown diagnostic on the recent development cohort, a width-96 netw
 | --- | --- |
 | W96 scores by block | SHA-256 f23350409f1e48bbb6c3fb8f5ae7bb0c13fa171cbea21b88e94c85b75c8f982b |
 | W96 latency by request size | SHA-256 1bd69e03e6fcfd60ee2a6c47fc54081cab07c2319f18e4265b5adeb19f722bc1 |
-| Initial mvMFPrediction benchmark | Revision 5de14afbbcee1716ab8e1140e27d8a2a9d279a24 |
+| Initial MFPrediction benchmark | Revision 5de14afbbcee1716ab8e1140e27d8a2a9d279a24 |
