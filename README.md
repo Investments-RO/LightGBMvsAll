@@ -1,51 +1,51 @@
 # LightGBM vs All
 
-Comparații de precizie și latență pentru **LightGBM** și implementarea nativă **mvLightGBM**. Tabelele de studiu identifică metodele pe nume și descriu cohorta, metricile și referința fiecărei evaluări.
+Prediction accuracy and latency benchmarks for **LightGBM** and its native mvGP counterpart, **mvLightGBM**. The study tables identify each method by name and document the evaluation cohort, metrics, and baseline.
 
-| Studiu | Ce găsești în raport |
+| Study | Coverage |
 | --- | --- |
-| [Benchmarkul mvGP](studii/mvgp.md) | 16 modele native pe aceeași cohortă și comparația mvLightGBM–mvXGBoost pe două cohorte |
-| [Catalogul H1](studii/h1-metode.md) | 187 de metode denumite, 639 de compoziții identificate individual și rezultate pilot |
-| [Algo1–Algo10](studii/algo1-10.md) | Variante, rezultate pereche față de LightGBM și timpi măsurați |
-| [Arhiva W96 și prima rundă mvMFPrediction](studii/arhiva-mvmf.md) | Erori pe blocuri consecutive, latență pe cerere și comparații native istorice |
+| [mvGP benchmark](studies/mvgp.md) | 16 native models on one cohort and a two-cohort comparison of mvLightGBM and mvXGBoost |
+| [H1 method catalog](studies/h1-methods.md) | 187 named methods, 639 individually listed compositions, and pilot results |
+| [Algo1–Algo10](studies/algo1-10.md) | Model variants, paired results against LightGBM, and measured runtimes |
+| [W96 archive and early mvMFPrediction benchmarks](studies/archive-mvmf.md) | Errors across consecutive blocks, request latency, and earlier native comparisons |
 
-## Benchmarkul mvGP
+## mvGP benchmark
 
-Pe 789 de candidați din 644 de familii, **mvLightGBM** a avut cea mai mare reducere a erorii față de referințele constante, **65,01% la Brier** și **69,98% la MAE**. **mvCatBoost** a avut cea mai mică latență medie de predicție, **8,52 µs/candidat**, față de **25,77 µs** pentru mvLightGBM. În comparația cu mvXGBoost pe două cohorte, avantajul de precizie al mvLightGBM s-a confirmat pentru 5 din 10 reguli la Brier și 7 din 11 la MAE.
+Across 789 candidates from 644 families, **mvLightGBM** delivered the largest error reductions against the constant baselines, **65.01% for Brier** and **69.98% for MAE**. **mvCatBoost** recorded the lowest mean inference latency at **8.52 µs per candidate**, compared with **25.77 µs** for mvLightGBM. In the two-cohort comparison with mvXGBoost, mvLightGBM's accuracy advantage was confirmed on 5 of 10 Brier criteria and 7 of 11 MAE criteria.
 
-[![Reducerea Brier și MAE pentru toate cele 16 modele mvGP. mvLightGBM conduce pe ambele metrici.](grafice/mvgp-precizie.png)](studii/mvgp.md#rezultate-pe-cohorta-principală)
+[![Brier and MAE error reductions for all 16 mvGP models. mvLightGBM leads on both metrics.](charts/mvgp-accuracy.png)](studies/mvgp.md)
 
 <details>
-<summary>Graficul de latență pentru toate cele 16 modele</summary>
+<summary>Latency chart for all 16 models</summary>
 
-[![Timpul mediu de predicție pentru toate cele 16 modele, pe scară logaritmică. mvCatBoost este primul, urmat de mvXGBoost și mvLightGBM.](grafice/mvgp-latenta.png)](studii/mvgp.md#rezultate-pe-cohorta-principală)
+[![Mean inference latency for all 16 models on a logarithmic scale. mvCatBoost is fastest, followed by mvXGBoost and mvLightGBM.](charts/mvgp-latency.png)](studies/mvgp.md)
 
 </details>
 
-[Vezi tabelul complet, metodologia și graficele pe reguli](studii/mvgp.md)
+[Full results, methodology, and charts by rule](studies/mvgp.md)
 
-## Catalogul H1
+## H1 method catalog
 
-Referința **LightGBM d1** a obținut **0,03031553 Brier macro** și **0,14164624 MAE macro**. Dintre cele **1.207 evaluări** din căutarea principală pe setul de dezvoltare, niciuna nu a redus simultan ambele erori macro absolute. Catalogul indică rularea reprezentativă și numărul de evaluări pentru fiecare dintre cele 187 de metode și listează individual cele 639 de compoziții.
+The **LightGBM d1** baseline scored **0.03031553 macro Brier** and **0.14164624 macro MAE**. Across **1,207 evaluations** in the main development search, no run improved both absolute macro errors. The catalog identifies a representative run and the number of evaluations for each of the 187 named methods. It also lists all 639 compositions individually.
 
-[![Raportul erorilor absolute față de LightGBM d1. Graficul arată comparația cu XGBoost, CatBoost, Random Forest, MLP scikit-learn, Lasso și două variante de XGBoost.](grafice/h1-eroare.png)](studii/h1-metode.md)
+[![Absolute macro errors relative to LightGBM d1 for XGBoost, CatBoost, Random Forest, scikit-learn MLP, Lasso, and two XGBoost variants.](charts/h1-error.png)](studies/h1-methods.md)
 
-[Deschide catalogul metodelor, al compozițiilor și al comparațiilor pilot](studii/h1-metode.md)
+[Method catalog, compositions, and pilot comparisons](studies/h1-methods.md)
 
 ## Algo1–Algo10
 
-Graficul arată câte o comparație din fiecare pistă. Fiecare candidat folosește măsurarea LightGBM din aceeași probă. Raportul include și celelalte variante comparate, acoperirea și diferențele dintre probele de dezvoltare cronologică și cele din interiorul TRAIN0.
+The chart shows one comparison per track. Each candidate is paired with the LightGBM result from the same run. The report covers additional variants, evaluation coverage, and the differences between chronological development evaluations and diagnostics within TRAIN0.
 
-[![Raportul Brier și MAE pentru câte o variantă din fiecare dintre cele zece piste Algo. Rândurile Algo4 și Algo9 folosesc evaluări TUNE.](grafice/algo1-10-eroare.png)](studii/algo1-10.md)
+[![Brier and MAE ratios for one variant from each of the ten Algo tracks. The Algo4 and Algo9 rows use chronological TUNE evaluations.](charts/algo1-10-error.png)](studies/algo1-10.md)
 
-[Vezi variantele și rezultatele pe toate cele zece piste](studii/algo1-10.md)
+[Variants and results for all ten tracks](studies/algo1-10.md)
 
-## W96 pe blocuri și latență pe cerere
+## W96 performance by block and request size
 
-Pe cei **15.367 de candidați** din arhivă, LightGBM a avut Brier mai mic în fiecare dintre cele patru blocuri. W96 a avut MAE mai mic în trei blocuri și pe întreaga cohortă. În măsurarea separată a latenței, W96 a avut p95 mai mic decât LightGBM Fast pentru toate cele trei mărimi de cerere.
+Across the **15,367 candidates** in the archive, LightGBM had lower Brier error in all four blocks. W96 had lower MAE in three blocks and across the full cohort. In the separate latency measurement, W96 had lower p95 latency than LightGBM Fast at all three request sizes.
 
-[![Erorile W96 și LightGBM pe patru blocuri consecutive și latența p95 pentru cereri cu 1, 4 și 16 candidați.](grafice/w96.png)](studii/arhiva-mvmf.md)
+[![W96 and LightGBM errors across four consecutive blocks, and p95 request latency at 1, 4, and 16 candidates per request.](charts/w96.png)](studies/archive-mvmf.md)
 
-[Vezi scorurile pe blocuri și timpii p50 și p95](studii/arhiva-mvmf.md)
+[Scores by block and p50 and p95 latency](studies/archive-mvmf.md)
 
-**Cum se citesc metricile.** Brier măsoară eroarea probabilităților de trecere, iar MAE măsoară eroarea absolută medie a marjei până la prag. Erorile și rapoartele de eroare mai mici sunt preferabile. În graficul mvGP, reducerile mai mari înseamnă că modelul a eliminat o parte mai mare din eroarea referinței constante. Clasamentele și timpii se interpretează în protocolul în care au fost măsurați.
+**Reading the metrics.** Brier measures pass-probability error. MAE measures the mean absolute error of the predicted margin to the threshold. Lower errors and error ratios are better. In the mvGP chart, larger reductions mean the model removed a greater share of the constant baseline's error. Compare scores and runtimes within the protocol that produced them.
